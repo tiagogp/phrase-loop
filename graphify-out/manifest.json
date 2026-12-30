@@ -335,8 +335,8 @@
     "semantic_hash": ""
   },
   "src/components/app/HomeClient.tsx": {
-    "mtime": 1791896582.3687553,
-    "ast_hash": "fa5460fef3771852a398c346e3c9d305",
+    "mtime": 1798648590.0153859,
+    "ast_hash": "5eefa03cd5369c7283903b564409de3e",
     "semantic_hash": ""
   },
   "src/components/app/ThemeProvider.tsx": {
@@ -605,8 +605,8 @@
     "semantic_hash": "17e7dcfcb50eb8a8000fc6f1fc02ec73"
   },
   "src/features/home/components/HojeHome.tsx": {
-    "mtime": 1791892797.43073,
-    "ast_hash": "75c445a11ee037e2245bca1db52f30e2",
+    "mtime": 1798648665.6927047,
+    "ast_hash": "4def46675d13298eada4a0122c5406b9",
     "semantic_hash": ""
   },
   "src/features/learn/components/LessonView.tsx": {
@@ -745,8 +745,8 @@
     "semantic_hash": ""
   },
   "src/features/settings/components/SettingsScreen.tsx": {
-    "mtime": 1791892827.050131,
-    "ast_hash": "2a8debd2a6164e4559fe1a0cfa90e7ab",
+    "mtime": 1798648665.6930366,
+    "ast_hash": "88b147b49b58ad4973aa203ef13a017d",
     "semantic_hash": ""
   },
   "src/features/settings/context/AiSettingsContext.tsx": {
@@ -1365,8 +1365,8 @@
     "semantic_hash": ""
   },
   "docs/product.md": {
-    "mtime": 1791842990.2821786,
-    "ast_hash": "7bcbdc8f2627fe64f4f9c19ed10848f9",
+    "mtime": 1798648804.9049532,
+    "ast_hash": "1071f996043c400271a61b8d793ca8ca",
     "semantic_hash": ""
   },
   "electron/loading.html": {
@@ -2345,13 +2345,13 @@
     "semantic_hash": ""
   },
   "src/app/api/tutor/route.test.ts": {
-    "mtime": 1791982126.325943,
-    "ast_hash": "63c12b412be71f0316400494361504a2",
+    "mtime": 1798648590.0134118,
+    "ast_hash": "a539d77f62e38a612944517d324d5b25",
     "semantic_hash": ""
   },
   "src/app/api/tutor/route.ts": {
-    "mtime": 1791982082.3752606,
-    "ast_hash": "4e417d3906583cff3106073d4f753955",
+    "mtime": 1798648590.0136106,
+    "ast_hash": "9985a2fe0e8e3826f6b12618210dd0ff",
     "semantic_hash": ""
   },
   "src/features/tutor/api.ts": {
@@ -2365,8 +2365,8 @@
     "semantic_hash": ""
   },
   "src/features/tutor/components/TutorPractice.tsx": {
-    "mtime": 1791932788.4821215,
-    "ast_hash": "332f7becc57d01698f33e4392cdc6b24",
+    "mtime": 1798648917.469465,
+    "ast_hash": "1e5d372d98176c96adcc5fe9288033eb",
     "semantic_hash": ""
   },
   "src/features/tutor/components/TutorProgressCard.tsx": {
@@ -2375,13 +2375,13 @@
     "semantic_hash": ""
   },
   "src/features/tutor/components/TutorWorkspace.tsx": {
-    "mtime": 1791932788.4822853,
-    "ast_hash": "edb7e3255c6cbf7431f111286010fba1",
+    "mtime": 1798648590.0154614,
+    "ast_hash": "dce39978382e9c8c7423fff4f39d9acd",
     "semantic_hash": ""
   },
   "src/features/tutor/contract.ts": {
-    "mtime": 1791979167.9628015,
-    "ast_hash": "d00848f0cb2389e636a9e5fe83d2cfa1",
+    "mtime": 1798648590.012796,
+    "ast_hash": "603510d133bcf6207fcc2a54a6d1a772",
     "semantic_hash": ""
   },
   "src/features/tutor/model.test.ts": {
@@ -2390,8 +2390,8 @@
     "semantic_hash": ""
   },
   "src/features/tutor/model.ts": {
-    "mtime": 1790829690.679549,
-    "ast_hash": "5694b2feb1e063d70f14ad51febec6e0",
+    "mtime": 1798648665.6909473,
+    "ast_hash": "6fbfc1df71bf5be0b6a4248a87432d17",
     "semantic_hash": ""
   },
   "src/features/tutor/phrase.ts": {
@@ -2400,8 +2400,8 @@
     "semantic_hash": ""
   },
   "src/features/tutor/prompts.ts": {
-    "mtime": 1790829573.5300102,
-    "ast_hash": "cf9f46e53f8d644bc2127959cb108673",
+    "mtime": 1798648590.013154,
+    "ast_hash": "7223db112be1c600af1bf1f28802e4bc",
     "semantic_hash": ""
   },
   "src/features/tutor/store.test.ts": {
@@ -2420,8 +2420,8 @@
     "semantic_hash": ""
   },
   "src/features/tutor/types.ts": {
-    "mtime": 1790829690.679193,
-    "ast_hash": "f2bc39b1a9508c4ac7f45f4ace8298fa",
+    "mtime": 1798648590.0125778,
+    "ast_hash": "3c9f361fabb06207eea395f11b56ff4d",
     "semantic_hash": ""
   },
   "src/features/tutor/useTutorMemory.ts": {
@@ -2480,18 +2480,18 @@
     "semantic_hash": ""
   },
   "scripts/verify-tutor-loop.mjs": {
-    "mtime": 1790774128.0841796,
-    "ast_hash": "a58ccbf3095af5780412c5b956ef47ec",
+    "mtime": 1798648690.4692984,
+    "ast_hash": "bc19b2fb2d04e049d6a9ac151ccea558",
     "semantic_hash": ""
   },
   "src/features/tutor/catalog.ts": {
-    "mtime": 1790829271.1374953,
-    "ast_hash": "6f7cd2abb99277b0c516a2dd1591ddfe",
+    "mtime": 1798648665.691412,
+    "ast_hash": "97ef8e911f6e8e9d9622b6479fbc3042",
     "semantic_hash": ""
   },
   "src/features/tutor/learning.test.ts": {
-    "mtime": 1790829573.529187,
-    "ast_hash": "ee7212cc31c04e05c3f2659bfbfdbf93",
+    "mtime": 1798648665.6917555,
+    "ast_hash": "594219386d2bd66b128e6e5e6d0499a0",
     "semantic_hash": ""
   },
   "src/features/tutor/learning.ts": {
@@ -2515,8 +2515,8 @@
     "semantic_hash": ""
   },
   "src/i18n/tutorMessages.ts": {
-    "mtime": 1790830816.9720106,
-    "ast_hash": "5945da84bfa37950d58e9721255dacd7",
+    "mtime": 1798648690.4687972,
+    "ast_hash": "d577b56122d811f113fd636566876fd5",
     "semantic_hash": ""
   },
   "apps/landing/src/utils/landingDemo.test.ts": {
@@ -2560,13 +2560,13 @@
     "semantic_hash": ""
   },
   "src/i18n/experienceMessages.ts": {
-    "mtime": 1790772353.2524676,
-    "ast_hash": "f2e0c1126e30a5485f577b14022a59b4",
+    "mtime": 1798648665.6931555,
+    "ast_hash": "947b09762ddcf8740d340753b798eda5",
     "semantic_hash": ""
   },
   "docs/history.md": {
-    "mtime": 1791842990.2816565,
-    "ast_hash": "ceecd08e04a885f890068d213a06b62d",
+    "mtime": 1798648804.9050782,
+    "ast_hash": "d3f47c284670213fbe62e2cee995af4c",
     "semantic_hash": ""
   },
   "docs/validation.md": {
@@ -2575,8 +2575,8 @@
     "semantic_hash": ""
   },
   "src/features/home/components/ExploreHome.tsx": {
-    "mtime": 1791892797.430478,
-    "ast_hash": "1ae4d103a4154c65e6888d9a9422307f",
+    "mtime": 1798648590.0149472,
+    "ast_hash": "bd0edd27217980a35b1109af70f895f7",
     "semantic_hash": ""
   },
   "src/features/home/nextPractice.test.ts": {
@@ -2585,8 +2585,8 @@
     "semantic_hash": ""
   },
   "src/features/home/nextPractice.ts": {
-    "mtime": 1790829485.4742107,
-    "ast_hash": "f2057c1bc8260ab755219e4e3f9d6e1c",
+    "mtime": 1798648590.014098,
+    "ast_hash": "4a133534dc3ea64efd40deb230182b3e",
     "semantic_hash": ""
   },
   "src/features/learn/components/QuickLesson.tsx": {
@@ -2605,8 +2605,8 @@
     "semantic_hash": ""
   },
   "src/i18n/journeyMessages.ts": {
-    "mtime": 1790829601.3556669,
-    "ast_hash": "372b630e8e4532a83d71cb5e50594d63",
+    "mtime": 1798648590.0151455,
+    "ast_hash": "4caada251a81bbb276cb0fa2518ccdad",
     "semantic_hash": ""
   },
   "electron/ai-settings.js": {
@@ -2675,8 +2675,8 @@
     "semantic_hash": ""
   },
   "src/features/tutor/catalog.test.ts": {
-    "mtime": 1790829225.3720734,
-    "ast_hash": "b51a9232ab6b6f5f6628657681b8e3b1",
+    "mtime": 1798648665.691933,
+    "ast_hash": "ff7df9c8780d2f7482f24f070dea9644",
     "semantic_hash": ""
   },
   "src/i18n/catalogMessages.ts": {
@@ -2685,13 +2685,13 @@
     "semantic_hash": ""
   },
   "src/features/tutor/completion.test.ts": {
-    "mtime": 1790830816.9589899,
-    "ast_hash": "26450c87c5f92b515cdd82e58e250607",
+    "mtime": 1798648665.6923115,
+    "ast_hash": "a6eeeebfc24e3778d81b71210e480791",
     "semantic_hash": ""
   },
   "src/features/tutor/completion.ts": {
-    "mtime": 1790830816.9588108,
-    "ast_hash": "9c916d191c1fc0f4efe40cbdbb52a950",
+    "mtime": 1798648665.69223,
+    "ast_hash": "f52ae04cb06a2e325763fb9ab9f4cc6c",
     "semantic_hash": ""
   },
   "src/features/tutor/answer.test.ts": {
@@ -2970,8 +2970,8 @@
     "semantic_hash": ""
   },
   "src/features/tutor/responseSchema.ts": {
-    "mtime": 1791982082.37445,
-    "ast_hash": "43b6d9302070725c1962d013a12511d4",
+    "mtime": 1798648590.013063,
+    "ast_hash": "e69785303e3fc9128971d920cef33a87",
     "semantic_hash": ""
   },
   "src/features/tutor/retry.integration.test.ts": {
@@ -2992,6 +2992,26 @@
   "src/features/pronunciation/components/RecordingPlayer.tsx": {
     "mtime": 1791983109.478108,
     "ast_hash": "44f158f68e0e273177a4537a70493d73",
+    "semantic_hash": ""
+  },
+  "src/features/tutor/heldAnswer.test.ts": {
+    "mtime": 1798648589.9648066,
+    "ast_hash": "ddd660085c62adba733e8ede023716a7",
+    "semantic_hash": ""
+  },
+  "src/features/tutor/heldAnswer.ts": {
+    "mtime": 1798648665.692386,
+    "ast_hash": "c49ec78aacd91d32a58041ca402694d1",
+    "semantic_hash": ""
+  },
+  "src/features/tutor/rotation.test.ts": {
+    "mtime": 1798648665.691844,
+    "ast_hash": "74db0ef1b1ca662b6ab08fb44a1ac5b9",
+    "semantic_hash": ""
+  },
+  "plans/diagnostico-critico-2026-12.md": {
+    "mtime": 1798648804.9051893,
+    "ast_hash": "b06ecc745af3cf638dc01b12f9c89ed6",
     "semantic_hash": ""
   }
 }
