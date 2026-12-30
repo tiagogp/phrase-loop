@@ -446,7 +446,7 @@ export default function SettingsScreen({
         <a href="#settings-data" className="inline-flex min-h-11 items-center rounded-md border border-line bg-card px-3 text-sm font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink">
           {t("Data and privacy")}
         </a>
-        {(showAdvancedAi || onOpenTools || onOpenC1) && (
+        {fullNavigation && (onOpenTools || onOpenC1) && (
           <a href="#settings-advanced" className="inline-flex min-h-11 items-center rounded-md border border-line bg-card px-3 text-sm font-medium text-ink-soft transition-colors hover:border-line-strong hover:text-ink">
             {t("Tools")}
           </a>
@@ -661,7 +661,7 @@ export default function SettingsScreen({
       <section id="settings-advanced" className="scroll-mt-4">
 
 
-      {onOpenTools && (
+      {fullNavigation && onOpenTools && (
         <Card className="mt-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -677,7 +677,7 @@ export default function SettingsScreen({
         </Card>
       )}
 
-      {onOpenC1 && (
+      {fullNavigation && onOpenC1 && (
         <Card className="mt-4 p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -741,7 +741,7 @@ export default function SettingsScreen({
         </div>
         <label className="mt-5 flex cursor-pointer items-start gap-3 rounded-lg border border-line p-4 text-sm text-ink">
           <input type="checkbox" className="mt-0.5 size-5 shrink-0 accent-accent" checked={fullNavigation} onChange={event => setFullNavigation(event.target.checked)} />
-          <span>{t("Show all shortcuts")}<span className="mt-1 block text-xs text-ink-muted">{t("Keep all sections in the navigation. Every tool remains available in Explore, More options, or Settings even with this turned off.")}</span></span>
+          <span>{t("Show all shortcuts")}<span className="mt-1 block text-xs text-ink-muted">{t("Keep all sections in the navigation and show themes, plan, C1, audio, and Anki. Nothing you saved is lost with this turned off.")}</span></span>
         </label>
       </Card>
     </div>

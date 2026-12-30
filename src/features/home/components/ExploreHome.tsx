@@ -22,6 +22,7 @@ export interface ExploreActions {
 export function ExploreHome(props: ExploreActions) {
   const { t } = useT();
   const { fullNavigation } = useExperiencePreferences();
+  // Kept out of the way of the core loop; "Show all shortcuts" brings them back.
   const groups = [
     { title: "Practice", items: [
       ["Practice a situation", "One answer, focused feedback, and another attempt.", props.onTutor],
@@ -29,7 +30,7 @@ export function ExploreHome(props: ExploreActions) {
       ["Conversation and speaking", "Role-play a situation or warm up with guided speaking.", props.onSpeak],
       ["Improve a text", "Bring an answer and work on one useful correction.", props.onCorrect],
       ["Review my phrases", "Recall what you saved, one phrase at a time.", props.onReview],
-      ["Practice a theme", "Create phrases for a situation you choose.", () => props.onTools("themes")],
+      ...(fullNavigation ? [["Practice a theme", "Create phrases for a situation you choose.", () => props.onTools("themes")]] as const : []),
     ] },
     { title: "Bring your content", items: [
       ["Add a phrase or source", "Keep a phrase, or import a video, article, or PDF.", props.onDiscover],
@@ -37,13 +38,15 @@ export function ExploreHome(props: ExploreActions) {
     { title: "Follow your learning", items: [
       ["My progress", "See your answers and what changed with practice.", props.onProgress],
       ["Difficulties and checks", "Reinforcement, listening, delayed recall, and level readiness.", props.onFocus],
+      ...(fullNavigation ? [
       ["My goal and plan", "See the activities behind your next practice.", props.onPlan],
       ["Advanced writing · C1", "Explore register and naturalness with an experimental diagnosis.", props.onC1],
+      ] as const : []),
     ] },
-    { title: "Tools", items: [
+    ...(fullNavigation ? [{ title: "Tools", items: [
       ["Export to Anki", "Take your saved phrases and audio with you.", () => props.onTools("anki")],
       ["Generate audio", "Listen to English text with a voice you choose.", () => props.onTools("audio")],
-    ] },
+    ] }] as const : []),
   ] as const;
   return <div className="mx-auto max-w-5xl space-y-8">
     <PageHeader title={t("Explore")} description={t("Choose something specific. Today always has a practice ready for you.")} />
@@ -56,6 +59,6 @@ export function ExploreHome(props: ExploreActions) {
       </button>)}</div>
     </section>)}
     <div className="rounded-xl border border-line bg-surface p-4"><Button variant="secondary" aria-pressed={fullNavigation} onClick={() => setFullNavigation(!fullNavigation)}>{t(fullNavigation ? "Use simple navigation" : "Show all shortcuts")}</Button>
-      <p className="mt-2 text-xs text-ink-muted">{t("Shortcuts change the navigation only. Today stays focused.")}</p></div>
+      <p className="mt-2 text-xs text-ink-muted">{t("Shows every section, plus themes, plan, C1, audio, and Anki. Today stays focused.")}</p></div>
   </div>;
 }

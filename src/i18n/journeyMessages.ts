@@ -95,8 +95,8 @@ export const journeyMessages: Record<string, { pt: string }> = {
   "Use simple navigation": {
     "pt": "Usar navegação simples"
   },
-  "Shortcuts change the navigation only. Today stays focused.": {
-    "pt": "Os atalhos mudam apenas a navegação. Hoje continua focado."
+  "Shows every section, plus themes, plan, C1, audio, and Anki. Today stays focused.": {
+    "pt": "Mostra todas as seções, além de temas, plano, C1, áudio e Anki. Hoje continua focado."
   },
   "Remember a few useful phrases": {
     "pt": "Lembre algumas frases úteis"

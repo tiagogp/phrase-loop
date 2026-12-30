@@ -5,6 +5,15 @@ contagens de testes e diagnósticos antigos não são um retrato automaticamente
 Direção vigente: [produto](product.md). Contratos: [arquitetura](README.md).
 Estudos com alunos: [validação](validation.md).
 
+## 30/12/2026 — Foco no ciclo principal
+
+Depois de um diagnóstico crítico, três mudanças: Hoje varia a habilidade (numa simulação de
+30 dias, o botão principal abria sempre a mesma); a pista vem antes da correção
+(`tutor-evidence-v3`, campo opcional `hint`); temas, plano, C1, áudio e Anki ficam escondidos
+por padrão. As quatro situações de duração ganharam versão v2, porque o enunciado entregava a
+estrutura; as v1 seguem reconhecidas nas sessões salvas. Verificado com IA simulada: a qualidade
+das pistas de um modelo real não foi avaliada.
+
 ## 12/10/2026 — Sessão longa de conversa (experimental)
 
 As oito frentes do plano da sessão longa foram implementadas em commits locais, sem push:

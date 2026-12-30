@@ -31,8 +31,8 @@ await page.route('**/api/tutor', route => {
     status: error ? 'partial' : 'met', feedback: error ? 'A experiência continua no presente. Ajuste a forma de expressar a duração.' : 'Você expressou a duração de uma experiência em andamento.',
     points: error ? [{ original: 'I have five years', revised: 'I have been working for five years', explanation: 'A experiência começou no passado e continua hoje.' }] : [],
     skill: { label: conceptId === 'polite-requests' ? 'Fazer pedidos com educação' : 'Falar sobre duração com present perfect', conceptId, result: error ? 'needs_work' : 'demonstrated', evidence: error ? 'I have five years' : '' },
-    example: { english: 'I have been working with React for five years.', meaning: 'Trabalho com React há cinco anos.' }, retryInstruction: 'Reconstrua a resposta com suas palavras.',
-  }, judge: { by: 'model', provider: 'ollama', model: 'test-model', promptVersion: 'tutor-evidence-v2' } } });
+    example: { english: 'I have been working with React for five years.', meaning: 'Trabalho com React há cinco anos.' }, retryInstruction: 'Reconstrua a resposta com suas palavras.', hint: 'Essa experiência já acabou ou continua até hoje?',
+  }, judge: { by: 'model', provider: 'ollama', model: 'test-model', promptVersion: 'tutor-evidence-v3' } } });
 });
 const sessions = () => page.evaluate(() => new Promise((resolve, reject) => {
   const request = indexedDB.open('tts-cards');
@@ -58,14 +58,17 @@ try {
   assert.equal(profile.level, 'A2'); assert.equal(profile.objective, 'professional');
   await page.getByRole('textbox', { name: 'Sua resposta em inglês' }).waitFor();
   assert.equal(planCalls, 0, 'recommended catalog practice should start directly');
-  await answer('I have five years working with React.');
+  await page.getByRole('textbox', { name: 'Sua resposta em inglês' }).fill('I have five years working with React.');
+  await page.getByRole('button', { name: 'Receber feedback', exact: true }).click();
+  await waitText('Essa experiência já acabou ou continua até hoje?');
+  assert.equal(await page.getByText('I have been working', { exact: false }).count(), 0, 'the clue must come before the correction');
   await page.getByRole('button', { name: 'Tentar novamente com minhas palavras' }).click();
   await answer("I've worked with React since 2021.");
   await page.getByRole('button', { name: 'Encerrar e ver meu resumo' }).click();
   await page.getByText('Minhas tentativas e evidências', { exact: true }).click();
   await waitText('Acertos com apoio: 1. Sessões com melhora após feedback: 1.');
   const dayOne = (await sessions())[0];
-  assert.equal(dayOne.task.scenarioId, 'duration-interview-v1');
+  assert.equal(dayOne.task.scenarioId, 'duration-interview-v2');
   assert.equal(dayOne.attempts.length, 2);
   assert.equal(dayOne.exposures.filter(e => e.kind === 'feedback').length, 2);
   await back();
@@ -80,7 +83,7 @@ try {
   await page.getByText('Minhas tentativas e evidências', { exact: true }).click();
   await waitText('Transferência observada.');
   const dayTwo = (await sessions()).find(s => s.parentSessionId === dayOne.id);
-  assert.equal(dayTwo.task.scenarioId, 'duration-remote-v1');
+  assert.equal(dayTwo.task.scenarioId, 'duration-remote-v2');
   assert.equal(dayTwo.attempts[0].supportUsed, false);
   assert.equal(dayTwo.nextReviewAt - dayTwo.completedAt, 7 * day);
   await page.screenshot({ path: '/tmp/phraseloop-tutor-day-two.png' });

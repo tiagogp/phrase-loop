@@ -17,7 +17,7 @@ export const experienceMessages = {
   "Explore": { pt: "Explorar" },
   "More sections": { pt: "Mais seções" },
   "Show all shortcuts": { pt: "Mostrar todos os atalhos" },
-  "Keep all sections in the navigation. Every tool remains available in Explore, More options, or Settings even with this turned off.": { pt: "Mantenha todas as seções na navegação. Mesmo com esta opção desligada, todas as ferramentas estão disponíveis em Explorar, Mais opções ou Configurações." },
+  "Keep all sections in the navigation and show themes, plan, C1, audio, and Anki. Nothing you saved is lost with this turned off.": { pt: "Mantenha todas as seções na navegação e mostre temas, plano, C1, áudio e Anki. Com esta opção desligada, nada do que você salvou se perde." },
   "Your first practice": { pt: "Sua primeira prática" },
   "Try in your own words": { pt: "Tente com suas palavras" },
   "One short answer is enough to begin.": { pt: "Uma resposta curta já basta para começar." },

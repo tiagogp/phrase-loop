@@ -96,7 +96,7 @@ describe("tutor API", () => {
     const evaluation = { ...input, action: "evaluate", task: tutorSession().task, text: tutorAttempt().text };
     const body = await (await POST(request(evaluation))).json();
     expect(body.feedback.status).toBe("uncertain");
-    expect(body.judge).toMatchObject({ by: "model", model: "resolved-model", promptVersion: "tutor-evidence-v2" });
+    expect(body.judge).toMatchObject({ by: "model", model: "resolved-model", promptVersion: "tutor-evidence-v3" });
     mocked.complete.mockResolvedValue(JSON.stringify({ ...feedback, points: [{ original: "words the learner never wrote", revised: "x", explanation: "y" }] }));
     const dropped = await POST(request(evaluation));
     expect(dropped.status).toBe(200);

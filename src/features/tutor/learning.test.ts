@@ -85,6 +85,6 @@ describe("valid learning evidence", () => {
     origin.updatedAt = 30 * DAY;
     const rec = tutorRecommendation([origin, followup], DEFAULT_TUTOR_PREFERENCES, DEFAULT_LEARNING_PROFILE, 20 * DAY);
     expect(rec.due?.id).toBe(followup.id);
-    expect(chooseTutorScenario(origin.skill!.conceptId!, [origin, followup])?.scenarioId).toBe("duration-learning-v1");
+    expect(chooseTutorScenario(origin.skill!.conceptId!, [origin, followup])?.scenarioId).toBe("duration-learning-v2");
   });
 });

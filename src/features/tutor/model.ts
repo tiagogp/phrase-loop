@@ -5,7 +5,8 @@ import type { Card } from "@/lib/cards/schema";
 import type { ProductionAttempt } from "@/lib/performance/types";
 import type { ReviewRecord } from "@/lib/store/repository";
 import type { LearningProfile } from "@/features/settings/learningProfile";
-import type { TutorAttempt, TutorObservation, TutorPreferences, TutorSession } from "./types";
+import { chooseTutorScenario, isTutorConceptId, TUTOR_CONCEPTS, type TutorConceptId } from "./catalog";
+import type { TutorAttempt, TutorObservation, TutorPreferences, TutorSession, TutorTask } from "./types";
 
 export const DEFAULT_TUTOR_PREFERENCES: TutorPreferences = { id: "preferences", goal: "", explanationLanguage: "pt", ignoredEvidenceIds: [] };
 export const feedbackLabels = { met: "Você comunicou o que a situação precisava", partial: "Você está no caminho; uma parte precisa de ajuste", not_met: "Vamos ajustar uma parte da sua resposta", uncertain: "O tutor ainda não tem certeza" };
@@ -65,6 +66,24 @@ export function phraseObservation(card: Card): TutorObservation {
     detail: (card.direction === "production" ? card.front : card.back).slice(0, 800), createdAt: card.createdAt, supported: null };
 }
 
+/** Next catalog skill for new practice: no known exposure in the last 24h, then skills
+ * without a pending return, then the least practiced. Never consumes a scheduled return. */
+export function nextTutorSkill(sessions: TutorSession[], now: number, preferences?: TutorPreferences): { conceptId: TutorConceptId; task: TutorTask } | undefined {
+  const next = (Object.keys(TUTOR_CONCEPTS) as TutorConceptId[]).flatMap(conceptId => {
+    const related = sessions.filter(s => s.skill?.conceptId === conceptId);
+    if (related.some(s => s.phase !== "complete")) return [];
+    const skill = related[0]?.skill;
+    const evidence = skill ? tutorSkillEvidence(sessions, skill, preferences) : undefined;
+    const last = Math.max(evidence?.lastPracticedAt ?? 0, evidence?.lastSupportAt ?? 0);
+    if (last && now - last < DAY) return [];
+    const latest = related.filter(s => s.attempts.length).sort((a, b) => b.attempts.at(-1)!.createdAt - a.attempts.at(-1)!.createdAt)[0];
+    const returnAt = latest && !latest.revisitedAt ? nextTutorReview(latest, latest.completedAt ?? latest.updatedAt, sessions, preferences) ?? 0 : 0;
+    return [{ conceptId, returnAt: returnAt > now ? returnAt : 0, count: related.length }];
+  }).sort((a, b) => a.returnAt - b.returnAt || a.count - b.count)[0];
+  const task = next && chooseTutorScenario(next.conceptId, sessions);
+  return task ? { conceptId: next.conceptId, task } : undefined;
+}
+
 export function tutorRecommendation(sessions: TutorSession[], preferences: TutorPreferences, profile: LearningProfile, now: number, lang: UiLang = "pt") {
   const sorted = [...sessions].sort((a, b) => b.updatedAt - a.updatedAt);
   const active = sorted.find(s => s.phase !== "complete");
@@ -86,7 +105,7 @@ export function tutorRecommendation(sessions: TutorSession[], preferences: Tutor
     return evidence.state === "consistent" ? 4 : 3;
   };
   const due = candidates.filter(c => c.at <= now).sort((a, b) => priority(a.session) - priority(b.session) || a.at - b.at)[0]?.session;
-  if (active) return { active, due: undefined, focus: active.task.goal, reason: "Você tem uma sessão em andamento. Sua resposta e o apoio usado estão guardados." };
+  if (active) return { active, due: undefined, task: undefined, focus: active.task.goal, reason: "Você tem uma sessão em andamento. Sua resposta e o apoio usado estão guardados." };
   if (due) {
     const evidence = due.skill ? tutorSkillEvidence(sessions, due.skill, preferences) : null;
     const reason = !evidence?.initialDifficulty ? "Você já praticou este objetivo. Vamos observar o que consegue recuperar em outra ocasião."
@@ -94,13 +113,18 @@ export function tutorRecommendation(sessions: TutorSession[], preferences: Tutor
         : !evidence.independent ? "Você conseguiu com apoio. Agora é hora de tentar antes de ver um exemplo."
           : !evidence.transfers ? "Você conseguiu sem ajuda recente. Agora vamos tentar usar isso em uma situação diferente."
             : "Você já usou esta habilidade em outra situação. Vamos verificar o que ficou depois de um intervalo.";
-    return { active: undefined, due, focus: due.task.goal, reason };
+    // Name the situation that will open, not the one practiced last time.
+    const task = isTutorConceptId(due.skill?.conceptId) ? chooseTutorScenario(due.skill.conceptId, sessions) : undefined;
+    return { active: undefined, due, task, focus: due.task.goal, reason };
   }
   const upcoming = candidates.filter(c => c.at > now).sort((a, b) => a.at - b.at)[0];
   const customFocus = ["Conversation", "Travel", "Work", "Study & exams", "Movies & podcasts"].includes(profile.focus) ? "" : profile.focus;
-  const focus = preferences.goal || customFocus || (profile.objective === "professional" || !profile.onboardingCompleted
-    ? "Contar sua experiência profissional" : ({ conversation: "Combinar algo com um colega", travel: "Resolver uma situação de viagem", academic: "Explicar uma ideia de estudo", media: "Contar com suas palavras algo que assistiu" }[profile.objective]));
-  return { active: undefined, due: undefined, focus: focus.slice(0, 500), reason: upcoming
+  const ownFocus = preferences.goal || customFocus;
+  const objective = profile.onboardingCompleted ? profile.objective : "professional";
+  const task = !ownFocus && objective === "professional" ? nextTutorSkill(sessions, now, preferences)?.task : undefined;
+  const focus = ownFocus || (objective === "professional"
+    ? task?.goal ?? "Contar sua experiência profissional" : ({ conversation: "Combinar algo com um colega", travel: "Resolver uma situação de viagem", academic: "Explicar uma ideia de estudo", media: "Contar com suas palavras algo que assistiu" }[objective]));
+  return { active: undefined, due: undefined, task, focus: focus.slice(0, 500), reason: upcoming
     ? translate(lang, "Your next revisit starts on {date}. Today you can practice a new situation.", { date: new Date(upcoming.at).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US") })
     : "Uma situação curta para produzir inglês. Sua resposta vai orientar o que praticar depois." };
 }

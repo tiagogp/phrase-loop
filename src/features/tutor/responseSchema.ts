@@ -21,6 +21,7 @@ export function tutorResponseSchema(input: TutorRequest): NonNullable<Completion
       points: { type: "array", maxItems: 2, items: object({ original: text(500), revised: text(500), explanation: text(800) }) },
       example: object({ english: text(500), meaning: text(500) }),
       retryInstruction: text(600),
+      hint: text(400),
       skill: object({
         label: text(120),
         conceptId: { type: "string", enum: input.context.targetConceptId

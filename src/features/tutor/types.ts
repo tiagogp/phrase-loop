@@ -2,7 +2,7 @@ import type { EnglishLevel } from "@/features/discover/types";
 import type { ProviderKind } from "@/lib/cards/provider";
 import type { JudgeStamp } from "@/lib/evaluation/judge";
 
-export const TUTOR_PROMPT_VERSION = "tutor-evidence-v2";
+export const TUTOR_PROMPT_VERSION = "tutor-evidence-v3";
 export const MAX_TUTOR_ATTEMPTS = 3;
 
 export interface TutorTask {
@@ -21,6 +21,8 @@ export interface TutorFeedback {
   points: { original: string; revised: string; explanation: string }[];
   example: { english: string; meaning: string };
   retryInstruction: string;
+  /** Clue shown before the correction. Absent in older records. */
+  hint?: string;
   /** One teachable capability, evaluated independently from the whole task. */
   skill?: { label: string; result: "demonstrated" | "needs_work" | "uncertain"; conceptId?: string; evidence?: string };
 }
@@ -66,6 +68,8 @@ export interface TutorAttempt {
   feedback: TutorFeedback;
   judge: JudgeStamp;
   disputed?: boolean;
+  /** The learner asked to see the correction before trying again. */
+  answerRevealed?: boolean;
 }
 
 export interface TutorSession {

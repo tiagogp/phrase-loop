@@ -20,5 +20,5 @@ export function tutorCompletion(session: TutorSession, sessions: TutorSession[],
     previous, current: session, previousSupported: support(previous), currentSupported: support(session),
     days: Math.max(0, Math.floor((session.attempts[0].createdAt - previous.attempts.at(-1)!.createdAt) / 86_400_000)),
   } : undefined;
-  return { achievement, comparison };
+  return { achievement, assisted: !!last && support(session), comparison };
 }

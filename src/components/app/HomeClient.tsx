@@ -124,6 +124,7 @@ function TabContent({
   discoverPrefill?: { url: string; nonce: number } | null;
   kokoro: LocalModelState;
 }) {
+  const { fullNavigation } = useExperiencePreferences();
   if (tab === "hoje") {
     return (
       <HojeHome onTutor={onTutor} onExtra={onExtra} onStudy={onOpenPractice} onTransfer={onTransfer}
@@ -147,7 +148,7 @@ function TabContent({
     );
   }
   if (tab === "progress") return <ProgressPage active={active} onPractice={onOpenPractice} onTutor={onTutor} />;
-  if (tab === "study") return <StudyTab active={active} onHome={onHome} onTools={() => exploreActions.onTools("anki")} reviewRequest={reviewRequest} onOpenSettings={onOpenSettings} view={studyView} onViewChange={onStudyViewChange} onProgress={onProgress} onDiscover={onOpenDiscover} onConversation={onSpeak} onLesson={onFirstLesson} onCorrect={onOpenCorrect} />;
+  if (tab === "study") return <StudyTab active={active} onHome={onHome} onTools={fullNavigation ? () => exploreActions.onTools("anki") : undefined} reviewRequest={reviewRequest} onOpenSettings={onOpenSettings} view={studyView} onViewChange={onStudyViewChange} onProgress={onProgress} onDiscover={onOpenDiscover} onConversation={onSpeak} onLesson={onFirstLesson} onCorrect={onOpenCorrect} />;
   if (tab === "conversa") return <ConversationTab active={active} onOpenSettings={onOpenSettings} onPracticeSource={onContentPractice} />;
   if (tab === "correct") return <CorrectTab onOpenSettings={onOpenSettings} onStudyNow={onOpenPractice} kokoroModel={kokoro} />;
   return null;
@@ -365,7 +366,7 @@ function HomeContent() {
                     onPractice={openPractice}
                     onConversation={openSpeaking}
                     onContent={() => changeTab("discover")}
-                    onTools={() => setOverlay("tools")}
+                    onTools={fullNavigation ? () => setOverlay("tools") : undefined}
                     onLocalPractice={startFirstLesson}
                   /></TabErrorBoundary>
                 </div>

@@ -1,5 +1,4 @@
-import { chooseTutorScenario, TUTOR_CONCEPTS } from "@/features/tutor/catalog";
-import { tutorSkillEvidence } from "@/features/tutor/learning";
+import { nextTutorSkill } from "@/features/tutor/model";
 import type { TutorSession } from "@/features/tutor/types";
 import type { TaskItem } from "@/features/plan/schema";
 
@@ -31,15 +30,6 @@ export function extraPractice(sessions: TutorSession[], now: number) {
   const today = new Date(now).toDateString();
   const used = sessions.filter(s => s.extraPractice && s.createdAt <= now && new Date(s.createdAt).toDateString() === today).length;
   if (used >= 2) return undefined;
-  const eligible = Object.keys(TUTOR_CONCEPTS).filter(id => {
-    const related = sessions.filter(s => s.skill?.conceptId === id);
-    if (related.some(s => s.phase !== "complete")) return false;
-    const skill = related[0]?.skill;
-    const evidence = skill ? tutorSkillEvidence(sessions, skill) : undefined;
-    const last = Math.max(evidence?.lastPracticedAt ?? 0, evidence?.lastSupportAt ?? 0);
-    return !last || now - last >= 86_400_000;
-  }).sort((a, b) => sessions.filter(s => s.skill?.conceptId === a).length - sessions.filter(s => s.skill?.conceptId === b).length);
-  const conceptId = eligible[0];
-  const task = conceptId && chooseTutorScenario(conceptId, sessions);
-  return task ? { task, conceptId, remaining: 2 - used } : undefined;
+  const next = nextTutorSkill(sessions, now);
+  return next ? { ...next, remaining: 2 - used } : undefined;
 }

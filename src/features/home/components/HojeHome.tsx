@@ -38,7 +38,7 @@ export function HojeHome(props: HojeHomeProps) {
   const { t, lang, localize } = useTutorTranslation();
   const experience = useExperience();
   const { settings, loading: settingsLoading } = useAiSettings();
-  const { dismissed } = useExperiencePreferences();
+  const { dismissed, fullNavigation } = useExperiencePreferences();
   const { memory, error: tutorError, refresh: refreshTutor } = useTutorMemory();
   const learning = useLearningEvidence();
   const plan = useTodayPlan();
@@ -63,7 +63,7 @@ export function HojeHome(props: HojeHomeProps) {
   // A first local recall is a bounded introduction, not a claim of independent mastery.
   const firstLocalLoop = learning.data.cards.length <= 2 && learning.data.reviews.length > 0
     && learning.data.reviews.every(review => today(review.reviewedAt));
-  const planTask = plan.error ? undefined : plan.today?.tasks.find(task => !task.completedAt);
+  const planTask = plan.error || !fullNavigation ? undefined : plan.today?.tasks.find(task => !task.completedAt);
   const localCompletedAt = Math.max(0, ...learning.data.production.filter(p => p.selfAssessment && p.finished && p.completedAt && today(p.completedAt)).map(p => p.completedAt!));
   const completedAt = Math.max(finished?.completedAt ?? 0, localCompletedAt,
     ...(loop.complete || firstLocalLoop ? learning.data.reviews.map(review => review.reviewedAt) : [0]),
@@ -78,7 +78,7 @@ export function HojeHome(props: HojeHomeProps) {
   const complete = action === "complete";
   const tutorAction = action === "resume" || action === "revisit" || action === "tutor";
   const reviewAt = finished && memory ? nextTutorReview(finished, finished.completedAt!, memory.sessions, memory.preferences) : undefined;
-  const title = tutorAction ? localize(recommendation?.focus ?? "Your next practice") : t(action === "review" ? "Remember a few useful phrases"
+  const title = tutorAction ? localize(recommendation?.task?.goal ?? recommendation?.focus ?? "Your next practice") : t(action === "review" ? "Remember a few useful phrases"
     : action === "use" ? "Now use one idea in a new situation" : action === "plan" ? "Your next step in the plan"
       : complete ? "Your practice is saved. You can stop here." : "Your own answer first");
   const detail = tutorAction ? localize(recommendation?.reason ?? "") : action === "plan" ? planTask?.instruction
@@ -124,7 +124,7 @@ export function HojeHome(props: HojeHomeProps) {
     </aside>}
     <nav aria-label={t("Learning overview")} className="grid grid-cols-1 gap-2 rounded-xl border border-line bg-card p-2 sm:flex sm:flex-wrap">
       <Button variant="ghost" size="sm" onClick={props.onProgress}>{t("My progress")}</Button>
-      <Button variant="ghost" size="sm" onClick={props.onPlan}>{t("My goal and plan")}</Button>
+      {fullNavigation && <Button variant="ghost" size="sm" onClick={props.onPlan}>{t("My goal and plan")}</Button>}
       {complete && <Button variant="ghost" size="sm" onClick={props.onExplore}>{t("Explore")}</Button>}
     </nav>
   </div>;

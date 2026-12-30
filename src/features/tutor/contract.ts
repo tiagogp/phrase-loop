@@ -16,6 +16,7 @@ export function isTutorFeedback(v: unknown): v is TutorFeedback {
   return object(v) && ["met", "partial", "not_met", "uncertain"].includes(String(v.status)) && str(v.feedback, 2400)
     && Array.isArray(v.points) && v.points.length <= 2 && v.points.every(p => object(p) && str(p.original, 500) && str(p.revised, 500) && str(p.explanation, 800))
     && object(v.example) && str(v.example.english, 500) && str(v.example.meaning, 500) && str(v.retryInstruction, 600)
+    && (v.hint === undefined || str(v.hint, 600, true))
     && (v.skill === undefined || (object(v.skill) && str(v.skill.label, 120) && ["demonstrated", "needs_work", "uncertain"].includes(String(v.skill.result))
       && (v.skill.conceptId === undefined || v.skill.conceptId === "unclassified" || isTutorConceptId(v.skill.conceptId))
       && (v.skill.evidence === undefined || str(v.skill.evidence, 500, true))));
@@ -64,7 +65,8 @@ export function isTutorSession(v: unknown): v is TutorSession {
     && timestamp(a.createdAt) && isTutorFeedback(a.feedback) && object(a.judge) && a.judge.by === "model"
     && str(a.judge.provider, 30) && str(a.judge.promptVersion, 100)
     && (a.judge.model === undefined || str(a.judge.model, 200))
-    && (a.disputed === undefined || typeof a.disputed === "boolean"))) return false;
+    && (a.disputed === undefined || typeof a.disputed === "boolean")
+    && (a.answerRevealed === undefined || typeof a.answerRevealed === "boolean"))) return false;
   if (!v.help.every(h => object(h) && str(h.question, 600) && str(h.answer, 2400) && timestamp(h.createdAt))) return false;
   for (const key of ["completedAt", "nextReviewAt", "revisitedAt"]) if (v[key] !== undefined && !timestamp(v[key])) return false;
   for (const key of ["parentSessionId", "savedPhraseId", "sourceCardId"]) if (v[key] !== undefined && !str(v[key], 100)) return false;

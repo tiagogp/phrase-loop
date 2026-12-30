@@ -29,8 +29,14 @@ primeira ação útil. Nuvem depende da escolha explícita do aluno.
 ## Ciclo principal
 
 1. Hoje recomenda continuar uma sessão, retomar uma habilidade devida ou começar uma situação.
+   Sem retorno devido, no perfil profissional e sem objetivo próprio, a prática nova varia a
+   habilidade do catálogo: nunca uma vista nas últimas 24h, primeiro as sem retorno marcado,
+   depois as menos praticadas. O título é o da situação que vai abrir.
 2. O aluno responde antes de ver o exemplo, por texto ou transcrição editável.
 3. O feedback verifica a tarefa e a habilidade, mostra até dois ajustes e permite contestação.
+   Se a primeira resposta precisa de ajuste, aparecem só o trecho e uma pista; correção e exemplo
+   vêm depois da nova tentativa ou em “Ver a resposta”. Pista que entrega a correção é descartada
+   e trocada por uma orientação geral. A nova tentativa continua registrada como apoiada.
 4. O aluno reconstrói a resposta com apoio, até três tentativas na sessão. Um acerto inicial
    pode encerrar o ciclo sem inventar um erro. Pausar mantém tarefa e rascunho.
 5. O resumo destaca respostas anterior e atual com situação, apoio e intervalo. Uma frase
@@ -110,10 +116,12 @@ da prática, sem prometer duração exata.
 Hoje, Minha biblioteca e Explorar formam uma navegação estável. Minha biblioteca reúne
 frases salvas, revisão, uso e dificuldades. Explorar agrupa os destinos por intenção:
 praticar, trazer conteúdo, acompanhar aprendizado e ferramentas. Conteúdo, Conversa,
-Progresso, lições completas, correção, temas, plano, C1, áudio e Anki continuam acessíveis;
-“Mostrar todos os atalhos” funciona desde o início e só expande a navegação, não a tela Hoje.
-Configurações mantém perfil,
-conexão, ferramentas, C1 experimental, backup, exportação do piloto e exclusão acessíveis.
+Progresso, lições completas e correção continuam acessíveis. Temas, plano, C1, áudio e Anki
+ficam escondidos por padrão, para o ciclo principal não competir com eles; nada foi removido.
+“Mostrar todos os atalhos”, em Explorar ou Configurações, funciona desde o início e traz os
+cinco de volta, além de expandir a navegação. Com a opção desligada, um plano salvo não é
+apagado, mas não vira a ação de Hoje. Configurações mantém perfil, conexão, backup, exportação
+do piloto e exclusão acessíveis.
 Conectar IA tem três etapas: escolher, colar a chave/detectar Ollama, testar. O botão
 “continuar sem IA” abre a produção local; falhas oferecem um próximo passo em linguagem simples.
 Falar e escrever têm o mesmo destaque no tutor. Transcrições são editáveis e a tentativa
@@ -137,12 +145,12 @@ Estados são derivados dos registros existentes. Não criar níveis pedagógicos
 | FAMILIAR_USER · maturidade 2 | Retomou prática | Resumo, pendências, atalhos relacionados e organização sob demanda | Usar conteúdo próprio / variar contexto | Retomada em outro dia e uso real de fonte própria ou fluxo complementar |
 | POWER_USER · maturidade 3 | Combina fluxos | Atalhos completos por preferência explícita; ferramentas diretas | Executar com eficiência | Estado de orientação, sem novo desbloqueio |
 
-Uma resposta incerta, contestada ou excluída não estabelece primeiro resultado válido. Uma sessão vazia encerrada não completa ciclo. Um aluno importado com revisões anteriores não deve receber instrução básica repetida. A maturidade adapta a orientação, nunca limita acesso. “Mostrar todos os atalhos” é uma preferência explícita separada dos estados e deve funcionar desde o início. Restaurar backup recalcula os estados. Falha ao ler histórico exibe recuperação e não trata o aluno como novo.
+Uma resposta incerta, contestada ou excluída não estabelece primeiro resultado válido. Uma sessão vazia encerrada não completa ciclo. Um aluno importado com revisões anteriores não deve receber instrução básica repetida. A maturidade adapta a orientação, nunca limita acesso; as cinco ferramentas escondidas dependem só da preferência, não da maturidade. “Mostrar todos os atalhos” é uma preferência explícita separada dos estados e deve funcionar desde o início. Restaurar backup recalcula os estados. Falha ao ler histórico exibe recuperação e não trata o aluno como novo.
 
 ### Regras de apresentação
 
 - Hoje oferece uma ação dominante: retomar sessão, reconhecer a prática concluída, retomar
-  habilidade devida, revisar um lote limitado, usar uma ideia, seguir o plano ou iniciar uma
+  habilidade devida, revisar um lote limitado, usar uma ideia, seguir o plano (se estiver visível) ou iniciar uma
   situação/prática local. A agenda fica em “Meu objetivo e plano”, sem outra recomendação
   concorrente. Há no máximo uma descoberta contextual após concluir.
 - Após a prática há um lugar claro para parar, mesmo com outras revisões pendentes. A ação

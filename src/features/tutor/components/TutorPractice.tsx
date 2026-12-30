@@ -21,13 +21,24 @@ import { synthesizeSpeech } from "@/features/converse/api";
 import { useCorrectionAudio } from "@/features/correct/hooks/useCorrectionAudio";
 import { saveGeneratedDeck } from "@/lib/store/repository";
 import { allowedTutorEvidence, feedbackLabels, nextTutorReview, skillFromFirstAttempt, tutorSkillEvidence, tutorSummary } from "../model";
+import { delayedCorrection, holdsAnswer, safeHint } from "../heldAnswer";
 import { buildTutorPhrase } from "../phrase";
 import { recordTutorExposure, saveTutorPreferences, type TutorMemory } from "../store";
 import { tutorSkillStates } from "../learning";
-import { MAX_TUTOR_ATTEMPTS, type TutorContext, type TutorSession } from "../types";
+import { MAX_TUTOR_ATTEMPTS, type TutorContext, type TutorFeedback, type TutorSession } from "../types";
 import { useTutorSession } from "../useTutorSession";
 import { TutorMemoryPanel, tutorInputClass } from "./TutorMemoryPanel";
 import type { TutorWorkspaceProps } from "./TutorWorkspace";
+
+/** The part to reconsider and a clue, without the correction. */
+function HeldClue({ feedback }: { feedback: TutorFeedback }) {
+  const { t } = useTutorTranslation();
+  const hint = safeHint(feedback) ?? t(feedback.points.length ? "Look at the highlighted part again. What would you change to make the idea clearer?" : "Read the situation again. Is there something you have not said yet?");
+  return <div className="space-y-2">
+    {feedback.points.map((point, i) => <p key={i} className="text-sm text-ink" lang="en">“{point.original}”</p>)}
+    <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-soft">{hint}</p>
+  </div>;
+}
 
 export function TutorPractice({ initial, memory, onNew, ...props }: TutorWorkspaceProps & { initial: TutorSession; memory: TutorMemory; onNew: () => void }) {
   const { t, lang, localize } = useTutorTranslation();
@@ -60,7 +71,9 @@ export function TutorPractice({ initial, memory, onNew, ...props }: TutorWorkspa
   const audio = useCorrectionAudio({ onNote: setAudioNote, onText: updater => updateDraft(updater(current.current?.draft ?? ""), true), maxDurationMs: 90_000 });
   const blocked = !exposureReady || busy || fatal || audio.recording || audio.transcribing || savingPhrase;
   const last = session.attempts.at(-1);
-  const { achievement, comparison } = tutorCompletion(session, memory.sessions, memory.preferences);
+  const held = holdsAnswer(session);
+  const correction = delayedCorrection(session);
+  const { achievement, assisted, comparison } = tutorCompletion(session, memory.sessions, memory.preferences);
   const context: TutorContext = {
     level: session.level, minutes: session.minutes, explanationLanguage: session.explanationLanguage, focus: session.task.goal,
     // Reapply exclusions on every call, including sessions opened before the preference changed.
@@ -69,6 +82,10 @@ export function TutorPractice({ initial, memory, onNew, ...props }: TutorWorkspa
   };
   const reviewAt = session.phase === "complete" ? nextTutorReview(session, session.completedAt ?? session.updatedAt, memory.sessions, memory.preferences) : session.nextReviewAt;
   const provider = { provider: selection.provider, ollamaModel: selection.selectedModel || undefined };
+
+  async function revealAnswer() {
+    await commit(s => ({ ...s!, phase: "feedback", attempts: s!.attempts.map((a, i) => i === 0 ? { ...a, answerRevealed: true } : a) })).catch(() => undefined);
+  }
 
   async function evaluate() {
     if (blocked || !session.draft.trim() || session.attempts.length >= MAX_TUTOR_ATTEMPTS) return;
@@ -153,7 +170,7 @@ export function TutorPractice({ initial, memory, onNew, ...props }: TutorWorkspa
     {session.phase === "practice" && <Card className="space-y-5 p-5 sm:p-7">
       <div><h2 ref={phaseHeading} tabIndex={-1} className="text-xs font-semibold uppercase tracking-wider text-accent">{session.attempts.length ? t("Rebuild your answer") : session.parentSessionId ? t("First, try to recall") : t("Your situation")}</h2><p className="mt-3 whitespace-pre-wrap text-base leading-relaxed text-ink">{localize(session.task.situation)}</p></div>
       <p className="text-sm leading-relaxed text-ink-soft">{localize(session.task.instruction)}</p>
-      {last && <Notice>{last.feedback.retryInstruction}</Notice>}
+      {last && <Notice>{held ? <><HeldClue feedback={last.feedback} /><Button variant="ghost" size="sm" disabled={blocked} onClick={() => void revealAnswer()}>{t("See the answer")}</Button></> : last.feedback.retryInstruction}</Notice>}
       <div className="space-y-3" role="group" aria-label={t("How would you like to answer?")}>
         <MicButton recording={audio.recording} transcribing={audio.transcribing} elapsedMs={audio.recordingElapsedMs} maxMs={audio.maxDurationMs} level={audio.level} disabled={busy || fatal} idleHint={t("Speak your answer in English. You can edit the transcript.")} error={audioNote} onStart={() => void audio.startRecording()} onStop={audio.stopRecording} />
         <Button variant="secondary" size="sm" disabled={blocked} onClick={() => updateDraft(session.draft, false)}>{t("Write my answer")}</Button>
@@ -171,14 +188,22 @@ export function TutorPractice({ initial, memory, onNew, ...props }: TutorWorkspa
 
     {session.phase === "feedback" && last && <Card className="space-y-5 p-5 sm:p-7" aria-label={t("Tutor feedback")}>
       <h2 ref={phaseHeading} tabIndex={-1} className="text-xs font-semibold uppercase tracking-wider text-accent">{localize(feedbackLabels[last.feedback.status])}</h2>
-      {session.skill && <p className="text-sm font-medium text-ink">{t("Skill practiced:")} {localize(session.skill.label)} · {last.feedback.skill?.result === "demonstrated" ? t("you used it successfully in this answer") : last.feedback.skill?.result === "needs_work" ? t("still needs practice") : t("inconclusive result")}</p>}
+      {session.skill && !held && <p className="text-sm font-medium text-ink">{t("Skill practiced:")} {localize(session.skill.label)} · {last.feedback.skill?.result === "demonstrated" ? t("you used it successfully in this answer") : last.feedback.skill?.result === "needs_work" ? t("still needs practice") : t("inconclusive result")}</p>}
       <div><p className="mb-2 text-xs text-ink-muted">{t("Your answer ·")} {last.supportUsed ? t("with support") : t("without asking for support")}</p><blockquote className="border-l-2 border-accent/40 pl-4 text-ink" lang="en">{last.text}</blockquote></div>
+      {held ? <div className="space-y-3 rounded-md border border-line p-4">
+        <p className="text-xs font-medium text-accent">{t("A clue before the answer")}</p>
+        <HeldClue feedback={last.feedback} />
+      </div> : <>
+      {correction && <div className="space-y-3 rounded-md border border-line p-4"><p className="text-xs text-ink-muted">{t("What we adjusted in your first answer")}</p>
+        {correction.feedback.points.map((point, i) => <div key={i} className="space-y-2"><p className="text-sm text-ink" lang="en">{point.original} → <strong>{point.revised}</strong></p><p className="text-sm leading-relaxed text-ink-soft">{point.explanation}</p></div>)}</div>}
       <p className="whitespace-pre-wrap text-sm leading-relaxed text-ink-soft">{last.feedback.feedback}</p>
       {last.feedback.points.map((point, i) => <div key={i} className="space-y-2 rounded-md border border-line p-4"><p className="text-sm text-ink" lang="en">{point.original} → <strong>{point.revised}</strong></p><p className="text-sm leading-relaxed text-ink-soft">{point.explanation}</p></div>)}
       <div className="rounded-md bg-accent/5 p-4"><p className="text-xs font-medium text-accent">{t("One possible answer · AI-generated example")}</p><p className="mt-2 text-ink" lang="en">{last.feedback.example.english}</p><p className="mt-2 text-sm text-ink-soft">{last.feedback.example.meaning}</p><Button className="mt-2" variant="ghost" size="sm" disabled={audioLoading} onClick={() => void listen()}>{audioLoading ? t("Generating audio…") : t("Listen to the example")}</Button>{audioNote && <p role="status" className="text-xs text-ink-muted">{audioNote}</p>}</div>
+      </>}
       <div className="flex flex-wrap gap-3">
         {session.attempts.length < MAX_TUTOR_ATTEMPTS && <Button disabled={blocked} onClick={() => void commit(s => ({ ...s!, phase: "practice", supportUsed: true, draft: "", draftSpoken: false })).catch(() => undefined)}>{t("Try again in my own words")}</Button>}
-        <Button variant="secondary" disabled={blocked} onClick={() => void finish()}>{t("Finish and see my summary")}</Button>
+        {held ? <Button variant="secondary" disabled={blocked} onClick={() => void revealAnswer()}>{t("See the answer")}</Button>
+          : <Button variant="secondary" disabled={blocked} onClick={() => void finish()}>{t("Finish and see my summary")}</Button>}
       </div>
       {session.attempts.length >= MAX_TUTOR_ATTEMPTS && <p className="text-sm text-ink-soft">{t("You have practiced this situation three times. Let's finish this focus and revisit it later.")}</p>}
       <p className="text-xs text-ink-muted">{t("Assessment by")} {last.judge.provider}{last.judge.model ? ` · ${last.judge.model}` : ""}{t(". Wording different from the example can also be valid.")}</p>
@@ -188,7 +213,7 @@ export function TutorPractice({ initial, memory, onNew, ...props }: TutorWorkspa
     {session.phase === "complete" && <Card className="space-y-5 p-5 sm:p-7">
       <h2 ref={phaseHeading} tabIndex={-1} className="text-xl font-semibold text-ink">{t("What happened in this session")}</h2>
       <p className="text-sm leading-relaxed text-ink-soft">{tutorSummary(session, memory.preferences, lang)}</p>
-      {achievement && <Notice tone="success">{t("Now you can, in this situation: {goal}", { goal: localize(achievement) })}</Notice>}
+      {achievement && <Notice tone="success">{t(assisted ? "With help, you managed, in this situation: {goal}" : "Now you can, in this situation: {goal}", { goal: localize(achievement) })}</Notice>}
       {comparison && <section className="space-y-3 rounded-lg border border-accent/30 bg-accent/5 p-4">
         <h3 className="font-semibold text-ink">{t("See your answers together")}</h3>
         <div className="grid gap-4 sm:grid-cols-2">{[comparison.previous, comparison.current].map((item, i) => <div key={item.id} className="space-y-2">
@@ -206,11 +231,11 @@ export function TutorPractice({ initial, memory, onNew, ...props }: TutorWorkspa
       </Disclosure>
       {reviewAt && !session.revisitedAt && <Notice>{t("Revisit from")} <strong>{new Date(reviewAt).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US")}</strong>{t(". It will appear in Today so you can try another situation before seeing the example.")}</Notice>}
       {session.revisitedAt && <p className="text-sm text-ink-muted">{t("This goal was revisited on")} {new Date(session.revisitedAt).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US")}.</p>}
-      {last && !last.disputed && last.feedback.status !== "uncertain" && <section className="space-y-3 border-t border-line pt-4"><h3 className="font-medium text-ink">{t("A useful phrase to take away")}</h3><p lang="en" className="text-sm text-ink">{last.feedback.example.english}</p><p className="text-xs text-ink-muted">{t("An example generated by the tutor. It will be saved with its Portuguese meaning and both review directions.")}</p><div className="flex flex-wrap gap-2"><Button variant="secondary" disabled={blocked || !!session.savedPhraseId} onClick={() => void savePhrase()}>{session.savedPhraseId ? t("Phrase saved for review and Anki") : savingPhrase ? t("Saving phrase…") : t("Save this useful phrase")}</Button><Button variant="ghost" disabled={audioLoading} onClick={() => void listen()}>{audioLoading ? t("Generating audio…") : t("Listen to the example")}</Button></div>{session.savedPhraseId && <p className="text-xs text-ink-muted">{t("In Kokoro & Anki, use “Use my saved phrases” to include this phrase in the export.")}</p>}{audioNote && <p role="status" className="text-xs text-ink-muted">{audioNote}</p>}</section>}
+      {last && !last.disputed && last.feedback.status !== "uncertain" && <section className="space-y-3 border-t border-line pt-4"><h3 className="font-medium text-ink">{t("A useful phrase to take away")}</h3><p lang="en" className="text-sm text-ink">{last.feedback.example.english}</p><p className="text-xs text-ink-muted">{t("An example generated by the tutor. It will be saved with its Portuguese meaning and both review directions.")}</p><div className="flex flex-wrap gap-2"><Button variant="secondary" disabled={blocked || !!session.savedPhraseId} onClick={() => void savePhrase()}>{session.savedPhraseId ? t("Phrase saved for review and Anki") : savingPhrase ? t("Saving phrase…") : t("Save this useful phrase")}</Button><Button variant="ghost" disabled={audioLoading} onClick={() => void listen()}>{audioLoading ? t("Generating audio…") : t("Listen to the example")}</Button></div>{props.onTools && session.savedPhraseId && <p className="text-xs text-ink-muted">{t("In Kokoro & Anki, use “Use my saved phrases” to include this phrase in the export.")}</p>}{audioNote && <p role="status" className="text-xs text-ink-muted">{audioNote}</p>}</section>}
       <p className="text-sm text-ink-soft">{t("You can stop here.")}</p>
       <div className="flex flex-wrap gap-2"><Button onClick={props.onBack} disabled={saving}>{t("Finish for today")}</Button>{extraPractice([...memory.sessions.filter(s => s.id !== session.id), session], memory.loadedAt) && <Button variant="secondary" onClick={onNew} disabled={saving}>{t("Practice one more situation")}</Button>}</div>
       <Disclosure title={t("More options")} contentClassName="space-y-3" nested>
-      <div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={props.onPractice} disabled={saving}>{t("Review my phrases")}</Button><Button variant="ghost" onClick={props.onTools} disabled={saving}>Kokoro & Anki</Button><Button variant="ghost" onClick={props.onConversation}>{t("Have a free conversation")}</Button></div>
+      <div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={props.onPractice} disabled={saving}>{t("Review my phrases")}</Button>{props.onTools && <Button variant="ghost" onClick={props.onTools} disabled={saving}>Kokoro & Anki</Button>}<Button variant="ghost" onClick={props.onConversation}>{t("Have a free conversation")}</Button></div>
       {reviewAt && !session.revisitedAt && !memory.preferences.ignoredEvidenceIds.includes(`session:${session.id}`) && <Button variant="ghost" size="sm" onClick={() => void saveTutorPreferences({ ...memory.preferences, ignoredEvidenceIds: [...memory.preferences.ignoredEvidenceIds, `session:${session.id}`] }).catch(e => setError(String(e)))}>{t("Stop suggesting this revisit")}</Button>}
       </Disclosure>
     </Card>}

@@ -5,7 +5,8 @@ const preferences = { id: "preferences" as const, goal: "", explanationLanguage:
 describe("completion presentation", () => {
   it("shows specific success without inventing a previous answer", () => {
     const session = tutorSession({ attempts: [tutorAttempt()] });
-    expect(tutorCompletion(session, [], preferences)).toEqual({ achievement: session.task.successCriteria, comparison: undefined });
+    expect(tutorCompletion(session, [], preferences)).toEqual({ achievement: session.task.successCriteria, assisted: false, comparison: undefined });
+    expect(tutorCompletion({ ...session, attempts: [tutorAttempt(), tutorAttempt({ id: "retry", supportUsed: true })] }, [], preferences).assisted).toBe(true);
   });
   it("compares the same skill with support and interval", () => {
     const [previous, current] = durationHistory();

@@ -35,7 +35,7 @@ export interface TutorWorkspaceProps {
   onPractice: () => void;
   onConversation: () => void;
   onContent: () => void;
-  onTools: () => void;
+  onTools?: () => void;
   onLocalPractice?: () => void;
 }
 
@@ -134,10 +134,11 @@ function TutorSetup({ memory, autoStart, onOpen, onSettings, onPractice, onConte
       if (sourceId && !source) throw new Error(t("This content is no longer available. Choose another source."));
       const extra = intent === "extra" ? extraPractice(fresh.sessions, Date.now()) : undefined;
       if (intent === "extra" && !extra) throw new Error(t("You can stop here. More situations will be available tomorrow."));
-      const parent = intent !== "extra" && intent !== "new" && !source && focus.trim() === defaultFocus ? rec.due : undefined;
+      const recommended = intent !== "extra" && intent !== "new" && !source && focus.trim() === defaultFocus;
+      const parent = recommended ? rec.due : undefined;
       const evidence = selectTutorEvidence({ ...fresh, focus, source, parent });
       const conceptId = parent?.skill?.conceptId;
-      let task = extra?.task ?? (!source && (conceptId || (!parent && (focus.trim() === t("Talk about your professional experience") || focus.trim() === localize(TUTOR_CONCEPTS[chosenConcept as keyof typeof TUTOR_CONCEPTS].label))))
+      let task = extra?.task ?? (recommended ? rec.task : undefined) ?? (!source && (conceptId || (!parent && (focus.trim() === t("Talk about your professional experience") || focus.trim() === localize(TUTOR_CONCEPTS[chosenConcept as keyof typeof TUTOR_CONCEPTS].label))))
         ? chooseTutorScenario(conceptId ?? chosenConcept, fresh.sessions) : undefined);
       if (!task) {
         const result = await call({ action: "plan", provider: selection.provider, ollamaModel: selection.selectedModel || undefined,

@@ -444,6 +444,21 @@ export const tutorMessages: Record<string, { pt: string }> = {
   "Try in your own words. Understand the adjustment. Come back later to see what stayed.": {
     "pt": "Tente com suas palavras. Entenda o ajuste. Volte depois para ver o que ficou."
   },
+  "A clue before the answer": {
+    "pt": "Uma pista antes da resposta"
+  },
+  "See the answer": {
+    "pt": "Ver a resposta"
+  },
+  "What we adjusted in your first answer": {
+    "pt": "O que ajustamos na sua primeira resposta"
+  },
+  "Look at the highlighted part again. What would you change to make the idea clearer?": {
+    "pt": "Olhe de novo para o trecho destacado. O que você mudaria para deixar a ideia mais clara?"
+  },
+  "Read the situation again. Is there something you have not said yet?": {
+    "pt": "Releia a situação. Falta dizer alguma coisa?"
+  },
   "Tutor sessions": {
     "pt": "Sessões do tutor"
   },
@@ -609,25 +624,25 @@ export const tutorMessages: Record<string, { pt: string }> = {
   "Describe something you watched in your own words": {
     "pt": "Contar com suas palavras algo que assistiu"
   },
-  "You are in an interview. Talk about a technology you use at work and how long you have used it.": {
+  "You are in an interview. Talk about a technology you use at work and the duration of that experience.": {
     "pt": "Você está em uma entrevista. Conte sobre uma tecnologia que usa no trabalho e há quanto tempo a utiliza."
   },
   "Talk about remote work": {
     "pt": "Conversar sobre trabalho remoto"
   },
-  "A new colleague wants to know about your routine. Say how long you have worked remotely and describe one aspect of the experience.": {
+  "A new colleague wants to know about your routine. Mention the duration of your remote work and one aspect of the experience.": {
     "pt": "Um colega novo quer conhecer sua rotina. Conte há quanto tempo trabalha remotamente e um aspecto dessa experiência."
   },
   "Talk about what you are studying": {
     "pt": "Contar o que está estudando"
   },
-  "You are at a technology meetup. Talk about something you started studying and are still studying, including how long.": {
+  "You are at a technology meetup. Talk about something you started studying and are still studying, including the duration.": {
     "pt": "Você participa de um encontro de tecnologia. Conte sobre algo que começou a estudar e continua estudando, incluindo há quanto tempo."
   },
   "Describe your life in the city": {
     "pt": "Apresentar sua vida na cidade"
   },
-  "A visitor asks about the city where you live. Say how long you have lived there and something you like about it.": {
+  "A visitor asks about the city where you live. Mention the duration of your time there and something you like about it.": {
     "pt": "Um visitante pergunta sobre a cidade onde você mora. Conte há quanto tempo vive nela e algo de que gosta."
   },
   "Reschedule a meeting": {
@@ -714,6 +729,7 @@ export const tutorMessages: Record<string, { pt: string }> = {
   "No objective assessment": { pt: "Sem avaliação objetiva" },
   "Saved phrase": { pt: "Frase salva" },
   "Now you can, in this situation: {goal}": { pt: "Agora você consegue, nesta situação: {goal}" },
+  "With help, you managed, in this situation: {goal}": { pt: "Com ajuda, você conseguiu, nesta situação: {goal}" },
   "See your answers together": { pt: "Veja suas respostas juntas" },
   "Today’s answer": { pt: "Resposta de hoje" },
   "{days} full days between answers. The situations differ: this is a way to notice changes, not a measure of mastery.": { pt: "{days} dias completos entre as respostas. As situações mudam: a comparação ajuda a perceber diferenças, sem medir domínio." },

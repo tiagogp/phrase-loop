@@ -17,10 +17,10 @@ export function isTutorConceptId(value: unknown): value is TutorConceptId {
 }
 
 export const tutorScenarios: { conceptId: TutorConceptId; contextId: string; task: TutorTask }[] = [
-  { conceptId: "present-perfect-duration", contextId: "professional-experience", task: { scenarioId: "duration-interview-v1", goal: "Contar sua experiência profissional", situation: "Você está em uma entrevista. Conte sobre uma tecnologia que usa no trabalho e há quanto tempo a utiliza.", instruction: "Tell me about your professional experience. Include how long you have used a technology you still work with.", successCriteria: "Descrever uma experiência que continua no presente e sua duração ou data de início." } },
-  { conceptId: "present-perfect-duration", contextId: "remote-work", task: { scenarioId: "duration-remote-v1", goal: "Conversar sobre trabalho remoto", situation: "Um colega novo quer conhecer sua rotina. Conte há quanto tempo trabalha remotamente e um aspecto dessa experiência.", instruction: "Tell your new colleague about working remotely. Include when you started or how long you have done it.", successCriteria: "Comunicar a duração de uma experiência de trabalho remoto que continua no presente." } },
-  { conceptId: "present-perfect-duration", contextId: "learning-technology", task: { scenarioId: "duration-learning-v1", goal: "Contar o que está estudando", situation: "Você participa de um encontro de tecnologia. Conte sobre algo que começou a estudar e continua estudando, incluindo há quanto tempo.", instruction: "Tell someone about a technology you are learning. Include when you started or how long you have studied it.", successCriteria: "Comunicar a duração de um estudo iniciado no passado e ainda em andamento." } },
-  { conceptId: "present-perfect-duration", contextId: "living-in-city", task: { scenarioId: "duration-city-v1", goal: "Apresentar sua vida na cidade", situation: "Um visitante pergunta sobre a cidade onde você mora. Conte há quanto tempo vive nela e algo de que gosta.", instruction: "Tell a visitor about living in your city. Include when you moved there or how long it has been your home.", successCriteria: "Expressar há quanto tempo mora na cidade e compartilhar uma informação relevante." } },
+  { conceptId: "present-perfect-duration", contextId: "professional-experience", task: { scenarioId: "duration-interview-v2", goal: "Contar sua experiência profissional", situation: "Você está em uma entrevista. Conte sobre uma tecnologia que usa no trabalho e há quanto tempo a utiliza.", instruction: "Tell me about a technology you use in your job. Include the duration of this experience.", successCriteria: "Descrever uma experiência que continua no presente e sua duração ou data de início." } },
+  { conceptId: "present-perfect-duration", contextId: "remote-work", task: { scenarioId: "duration-remote-v2", goal: "Conversar sobre trabalho remoto", situation: "Um colega novo quer conhecer sua rotina. Conte há quanto tempo trabalha remotamente e um aspecto dessa experiência.", instruction: "Tell your new colleague about your remote work. Include the duration of this experience.", successCriteria: "Comunicar a duração de uma experiência de trabalho remoto que continua no presente." } },
+  { conceptId: "present-perfect-duration", contextId: "learning-technology", task: { scenarioId: "duration-learning-v2", goal: "Contar o que está estudando", situation: "Você participa de um encontro de tecnologia. Conte sobre algo que começou a estudar e continua estudando, incluindo há quanto tempo.", instruction: "Tell someone about a technology you are learning. Include the duration of your studies.", successCriteria: "Comunicar a duração de um estudo iniciado no passado e ainda em andamento." } },
+  { conceptId: "present-perfect-duration", contextId: "living-in-city", task: { scenarioId: "duration-city-v2", goal: "Apresentar sua vida na cidade", situation: "Um visitante pergunta sobre a cidade onde você mora. Conte há quanto tempo vive nela e algo de que gosta.", instruction: "Tell a visitor about life in your city. Include the duration of your time there.", successCriteria: "Expressar há quanto tempo mora na cidade e compartilhar uma informação relevante." } },
   { conceptId: "polite-requests", contextId: "reschedule-meeting", task: { scenarioId: "request-meeting-v1", goal: "Remarcar uma reunião", situation: "Você não pode participar da reunião de terça-feira. Peça a um colega para mudar para sexta-feira.", instruction: "Ask your colleague to move Tuesday's meeting to Friday.", successCriteria: "Pedir a mudança de forma clara e educada, indicando a nova data." } },
   { conceptId: "polite-requests", contextId: "code-review", task: { scenarioId: "request-review-v1", goal: "Pedir uma revisão de código", situation: "Você terminou uma mudança e precisa de uma revisão antes do fim do dia. Faça o pedido a alguém da equipe.", instruction: "Ask a teammate to review your code before the end of the day.", successCriteria: "Pedir a revisão com educação e informar o prazo." } },
   { conceptId: "polite-requests", contextId: "recruiter-details", task: { scenarioId: "request-recruiter-v1", goal: "Pedir informações a um recrutador", situation: "Um recrutador enviou uma vaga sem detalhes sobre o horário. Peça essa informação.", instruction: "Ask the recruiter for information about the working hours.", successCriteria: "Fazer um pedido educado e específico sobre o horário." } },
@@ -44,25 +44,35 @@ export const tutorScenarios: { conceptId: TutorConceptId; contextId: string; tas
   {"conceptId": "past-experience", "contextId": "past-training", "task": {"scenarioId": "past-training-v1", "goal": "Describe a past experience", "situation": "You attended a course last month. Tell a colleague what you learned and one activity you did.", "instruction": "Describe the completed course and an activity.", "successCriteria": "Describe learning and participation in a course that ended last month."}},
 ];
 
+/** No longer offered: the instruction gave away the structure being practiced. Kept so saved sessions still count. */
+const retiredScenarios: typeof tutorScenarios = [
+  { conceptId: "present-perfect-duration", contextId: "professional-experience", task: { scenarioId: "duration-interview-v1", goal: "Contar sua experiência profissional", situation: "Você está em uma entrevista. Conte sobre uma tecnologia que usa no trabalho e há quanto tempo a utiliza.", instruction: "Tell me about your professional experience. Include how long you have used a technology you still work with.", successCriteria: "Descrever uma experiência que continua no presente e sua duração ou data de início." } },
+  { conceptId: "present-perfect-duration", contextId: "remote-work", task: { scenarioId: "duration-remote-v1", goal: "Conversar sobre trabalho remoto", situation: "Um colega novo quer conhecer sua rotina. Conte há quanto tempo trabalha remotamente e um aspecto dessa experiência.", instruction: "Tell your new colleague about working remotely. Include when you started or how long you have done it.", successCriteria: "Comunicar a duração de uma experiência de trabalho remoto que continua no presente." } },
+  { conceptId: "present-perfect-duration", contextId: "learning-technology", task: { scenarioId: "duration-learning-v1", goal: "Contar o que está estudando", situation: "Você participa de um encontro de tecnologia. Conte sobre algo que começou a estudar e continua estudando, incluindo há quanto tempo.", instruction: "Tell someone about a technology you are learning. Include when you started or how long you have studied it.", successCriteria: "Comunicar a duração de um estudo iniciado no passado e ainda em andamento." } },
+  { conceptId: "present-perfect-duration", contextId: "living-in-city", task: { scenarioId: "duration-city-v1", goal: "Apresentar sua vida na cidade", situation: "Um visitante pergunta sobre a cidade onde você mora. Conte há quanto tempo vive nela e algo de que gosta.", instruction: "Tell a visitor about living in your city. Include when you moved there or how long it has been your home.", successCriteria: "Expressar há quanto tempo mora na cidade e compartilhar uma informação relevante." } },
+];
+const knownScenarios = [...tutorScenarios, ...retiredScenarios];
+
 export function verifiedTutorContext(task: TutorTask, conceptId?: string): string | undefined {
-  const scenario = tutorScenarios.find(s => s.conceptId === conceptId && s.task.scenarioId === task.scenarioId);
+  const scenario = knownScenarios.find(s => s.conceptId === conceptId && s.task.scenarioId === task.scenarioId);
   // An ID supplied by a model or a restored backup alone is not verification.
   return scenario && (["goal", "situation", "instruction", "successCriteria"] as const).every(k => scenario.task[k] === task[k]) ? scenario.contextId : undefined;
 }
 
 export function chooseTutorScenario(conceptId: string, sessions: TutorSession[]): TutorTask | undefined {
   const options = tutorScenarios.filter(s => s.conceptId === conceptId);
-  const lastUse = (id: string) => Math.max(0, ...sessions.filter(s => s.task.scenarioId === id).map(s => s.createdAt));
-  const next = [...options].sort((a, b) => lastUse(a.task.scenarioId!) - lastUse(b.task.scenarioId!))[0];
+  // Compare contexts, so a reworded situation does not look new to someone who did the old one.
+  const lastUse = (contextId: string) => Math.max(0, ...sessions.filter(s => knownScenarios.some(k => k.conceptId === conceptId && k.contextId === contextId && k.task.scenarioId === s.task.scenarioId)).map(s => s.createdAt));
+  const next = [...options].sort((a, b) => lastUse(a.contextId) - lastUse(b.contextId))[0];
   return next ? { ...next.task } : undefined;
 }
 
 export const tutorScenarioFor = (id: string): TutorTask => {
-  const task = tutorScenarios.find(s => s.task.scenarioId === id)?.task;
+  const task = knownScenarios.find(s => s.task.scenarioId === id)?.task;
   if (!task) throw new Error("Situação desconhecida.");
   return { ...task };
 };
 
 export function tutorConceptForTask(task: TutorTask): TutorConceptId | undefined {
-  return tutorScenarios.find(s => verifiedTutorContext(task, s.conceptId))?.conceptId;
+  return knownScenarios.find(s => verifiedTutorContext(task, s.conceptId))?.conceptId;
 }

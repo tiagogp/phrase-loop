@@ -79,6 +79,8 @@ export async function POST(req: NextRequest) {
         if (typeof feedback.retryInstruction === "string" && !feedback.retryInstruction.trim()) {
           feedback.retryInstruction = "Tente de novo nesta mesma situação, aplicando o feedback.";
         }
+        // The clue is optional: without a usable one the learner sees a general prompt.
+        if (typeof feedback.hint !== "string" || feedback.hint.length > 600) delete feedback.hint;
         // Quotes must stay exact excerpts of the answer, so snap near-verbatim quotes back to the learner's words.
         if (Array.isArray(feedback.points)) for (const point of feedback.points) {
           if (point && typeof point === "object" && typeof point.original === "string") point.original = locateExcerpt(input.text, point.original) ?? point.original;
